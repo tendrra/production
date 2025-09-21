@@ -33,7 +33,7 @@ const integrations = [
   },
 ];
 
-export default function IntegrationPage() {
+export default function page() {
   return (
     <div className="space-y-8">
       <div>

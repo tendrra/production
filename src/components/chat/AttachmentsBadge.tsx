@@ -17,6 +17,7 @@ interface AttachmentsBadgeProps {
 }
 
 export const AttachmentsBadge: React.FC<AttachmentsBadgeProps> = React.memo(({ attachments }) => {
+    AttachmentsBadge.displayName = 'AttachmentsBadge';
     const [isOpen, setIsOpen] = useState(false);
     const [selectedIndex, setSelectedIndex] = useState(0);
 

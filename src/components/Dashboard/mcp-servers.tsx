@@ -1,6 +1,6 @@
 "use client";
 
-import { mcpServers } from "@/data/index";
+import { mcpServers } from "@/lib/constants";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import { useEffect, useState } from "react";

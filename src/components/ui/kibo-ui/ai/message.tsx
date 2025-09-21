@@ -3,7 +3,7 @@ import {
     AvatarFallback,
     AvatarImage,
 } from '@/components/ui/avatar';
-import { cn } from '@/utils/utils';
+import { cn } from '@/lib/utils';
 import type { ComponentProps, HTMLAttributes } from 'react';
 export type AIMessageProps = HTMLAttributes<HTMLDivElement> & {
     from: 'user' | 'assistant' | 'sytem';

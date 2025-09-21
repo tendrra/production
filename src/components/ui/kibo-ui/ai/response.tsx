@@ -163,23 +163,28 @@ const components: Options['components'] = {
     },
 };
 export const AIResponse = memo(
-    ({ className, options, children, ...props }: AIResponseProps) => (
-        <div
-            className={cn(
-                'size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0',
-                className
-            )}
-            {...props}
-        >
-            <ReactMarkdown
-                components={components}
-                rehypePlugins={[rehypeKatex]}
-                remarkPlugins={[remarkGfm, remarkMath]}
-                {...options}
+    Object.assign(
+        ({ className, options, children, ...props }: AIResponseProps) => (
+            <div
+                className={cn(
+                    'size-full [&>*:first-child]:mt-0 [&>*:last-child]:mb-0',
+                    className
+                )}
+                {...props}
             >
-                {children}
-            </ReactMarkdown>
-        </div>
+                <ReactMarkdown
+                    components={components}
+                    rehypePlugins={[rehypeKatex]}
+                    remarkPlugins={[remarkGfm, remarkMath]}
+                    {...options}
+                >
+                    {children}
+                </ReactMarkdown>
+            </div>
+        ),
+        {
+            displayName: 'AIResponse',
+        }
     ),
     (prevProps, nextProps) => prevProps.children === nextProps.children
 );

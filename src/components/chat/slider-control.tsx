@@ -11,7 +11,7 @@ import {
   TooltipTrigger,
 } from "@/components/ui/tooltip";
 import { useSliderWithInput } from "@/hooks/use-slider-with-input";
-import { cn } from "@/utils/utils";
+import { cn } from "@/lib/utils";
 import { RiRefreshLine } from "@remixicon/react";
 
 interface SliderControlProps {

@@ -18,6 +18,7 @@ interface EditableAttachmentsBadgeProps {
 }
 
 export const EditableAttachmentsBadge: React.FC<EditableAttachmentsBadgeProps> = React.memo(({ attachments, onRemoveAttachment }) => {
+    EditableAttachmentsBadge.displayName = 'EditableAttachmentsBadge';
     const [isOpen, setIsOpen] = useState(false);
     const [selectedIndex, setSelectedIndex] = useState(0);
 

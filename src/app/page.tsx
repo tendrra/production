@@ -6,7 +6,7 @@ import { GridRow } from "../components/Feturead/grid-row";
 import CTASection from "../components/Hero/cta-sec";
 import { Hero } from "../components/Hero/hero";
 import { FloatingNav } from "../components/ui/floating-navbar";
-import { navItems } from "../data";
+import { navItems } from "../lib/constants";
 import { Showcase } from "@/components/Hero/gellary-section";
 import { HeroContact } from "@/components/Hero/hero-contact";
 
@@ -18,12 +18,12 @@ export default async function page() {
       <FloatingNav navItems={navItems} />
       <Hero />
       <GridRow />
-      <Showcase/>
+      <Showcase />
       <FeaturesSectionDemo />
       <LRSTUDIO />
-<HeroContact/>
+      <HeroContact />
       <TenddraAIParticles />
-     
+
       <CTASection />
     </main>
   )

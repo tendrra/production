@@ -21,7 +21,7 @@ export default function SectionCards() {
     return (
       <div className="flex flex-col gap-4 px-4 lg:px-6 sm:flex-row sm:flex-wrap sm:gap-6">
         {[...Array(5)].map((_, i) => (
-          <Card className="@container/card flex-1 min-w-[260px] max-w-xs" key={i}>
+          <Card className="@container/card flex-1 min-w-[140px] max-w-xs" key={i}>
             <CardHeader>
               <Skeleton className="h-4 w-32 mb-2 rounded" />
               <Skeleton className="h-8 w-20 rounded" />
@@ -40,7 +40,7 @@ export default function SectionCards() {
   return (
     <div className="flex flex-col gap-4 px-4 lg:px-6 sm:flex-row sm:flex-wrap sm:gap-6">
       {/* Subscription Type Card */}
-      <Card className="@container/card flex-1 min-w-[260px] max-w-xs">
+      <Card className="@container/card flex-1 min-w-[140px] max-w-xs">
         <CardHeader>
           <CardDescription>Subscription</CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -60,7 +60,7 @@ export default function SectionCards() {
         </CardFooter>
       </Card>
       {/* Credits Card */}
-      <Card className="@container/card flex-1 min-w-[260px] max-w-xs">
+      <Card className="@container/card flex-1 min-w-[140px] max-w-xs">
         <CardHeader>
           <CardDescription>Credits</CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -83,7 +83,7 @@ export default function SectionCards() {
         </CardFooter>
       </Card>
       {/* Daily Usage Card */}
-      <Card className="@container/card flex-1 min-w-[260px] max-w-xs">
+      <Card className="@container/card flex-1 min-w-[140px] max-w-xs">
         <CardHeader>
           <CardDescription>Daily Usage</CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -106,7 +106,7 @@ export default function SectionCards() {
         </CardFooter>
       </Card>
       {/* Account Status Card */}
-      <Card className="@container/card flex-1 min-w-[260px] max-w-xs">
+      <Card className="@container/card flex-1 min-w-[140px] max-w-xs">
         <CardHeader>
           <CardDescription>Account Status</CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">
@@ -129,7 +129,7 @@ export default function SectionCards() {
         </CardFooter>
       </Card>
       {/* Last Reset Card */}
-      <Card className="@container/card flex-1 min-w-[260px] max-w-xs">
+      <Card className="@container/card flex-1 min-w-[140px] max-w-xs">
         <CardHeader>
           <CardDescription>Last Reset</CardDescription>
           <CardTitle className="text-2xl font-semibold tabular-nums @[250px]/card:text-3xl">

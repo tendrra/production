@@ -9,14 +9,16 @@ import {
   stepCountIs,
   streamText,
   UIMessage,
+  tool,
 } from "ai";
 
+import { saveChatMessage } from "@/lib/firebase-admin";
+import { MessageSquare } from "lucide-react";
 export const maxDuration = 30;
 
 export async function POST(req: Request) {
   try {
-    // Get authorization header
-
+  
 
     const { messages, model, chatId }: {
       messages: Array<UIMessage>;
@@ -25,7 +27,6 @@ export async function POST(req: Request) {
     } = await req.json();
 
 
-    // ✅ validate model or fallback
     const selectedModel =
       models.find((m) => m.id === model) ??
       models.find((m) => m.id === DEFAULT_MODEL)!;
@@ -41,31 +42,32 @@ export async function POST(req: Request) {
           model: tendrra.languageModel(selectedModel.id),
           messages: prompt,
           system: selectedModel.systemPrompt, // ✅ system prompt from model definition
-          providerOptions: {
+            providerOptions: {
             openai: {
-              ...(selectedModel.id.includes("tenddra-nano")
-                ? {
-                  include: ["reasoning.encrypted_content"],
-                  reasoningEffort: "high",
-                  reasoningSummary: "detailed",
-                  parallelToolCalls: false,
-                  strictJsonSchema: false,
-                  serviceTier: "flex",
-                  textVerbosity: "medium",
-                }
-                : {}),
+              ...(selectedModel.id.includes("tenddra-nano") || selectedModel.id === "ather-reasoning-high"
+              ? {
+                include: ["reasoning.encrypted_content"],
+                reasoningEffort: selectedModel.id === "ather-reasoning-high" ? "medium" : "high",
+                reasoningSummary: "detailed",
+                parallelToolCalls: false,
+                strictJsonSchema: false,
+                serviceTier: "flex",
+                textVerbosity: "medium",
+              }
+              : {}),
             },
-          },
-          stopWhen: stepCountIs(3),
-          maxRetries: 10,
-          toolChoice: "auto",
-          activeTools: [],
-          experimental_transform: smoothStream({
+            },
+            stopWhen: stepCountIs(3),
+            maxRetries: 10,
+            toolChoice: "auto",
+            experimental_transform: smoothStream({
             chunking: "word",
             delayInMs: 140,
-          }),
-          tools: {},
-          onFinish: (event) => {
+            }),
+            tools: {
+           
+            },
+            onFinish: (event) => {
             console.log("Finish reason:", event.finishReason);
             console.log("Steps:", event.steps);
             console.log("Reasoning:", event.reasoning);
@@ -107,7 +109,20 @@ export async function POST(req: Request) {
         return "Oops, an error occurred!";
       },
       onFinish: async ({ messages }) => {
-        // TODO: Save messages to database if needed
+        if (Array.isArray(messages)) {
+          for (const msg of messages) {
+            // Map UIMessage to ChatMessage shape as needed
+            const chatMessage = {
+              chatId: chatId ?? "", // Provide chatId if available
+              role: msg.role,
+              userId: msg.userId ?? "", // Provide userId if available
+              content: msg.content,
+              // Add other required fields if necessary
+            };
+            await saveChatMessage(chatMessage);
+          }
+        }
+        console.log('Messages to be saved to Firebase:', messages);
       },
     });
 
@@ -120,3 +135,4 @@ export async function POST(req: Request) {
     });
   }
 }
+

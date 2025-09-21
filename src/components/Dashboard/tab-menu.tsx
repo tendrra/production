@@ -5,18 +5,104 @@ import {
     SettingsIcon,
     TrendingUp
 } from "lucide-react"
+import Link from "next/link"
 
 import { Badge } from "@/components/ui/badge"
 import { ScrollArea, ScrollBar } from "@/components/ui/scroll-area"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
-import { mcpServers } from "@/data"
+import {
+    Card,
+    CardContent,
+    CardDescription,
+    CardFooter,
+    CardHeader,
+    CardTitle,
+} from "@/components/ui/card"
+import { mcpServers } from "@/lib/constants"
 import McpServers from "./mcp-servers"
 import SectionCards from "./section-cards"
 
+const prompts = [
+    {
+        id: "1",
+        title: "Creative Writing Assistant",
+        description: "Generate story ideas, characters, and plot twists.",
+        tags: ["writing", "creative", "storytelling"],
+        slug: "creative-writing-assistant",
+    },
+    {
+        id: "2",
+        title: "Code Generator",
+        description: "Generate code snippets in various programming languages.",
+        tags: ["development", "code", "programming"],
+        slug: "code-generator",
+    },
+    {
+        id: "3",
+        title: "Email Responder",
+        description: "Draft professional and friendly email responses.",
+        tags: ["communication", "email", "productivity"],
+        slug: "email-responder",
+    },
+    {
+        id: "4",
+        title: "Social Media Post Generator",
+        description: "Create engaging posts for your social media accounts.",
+        tags: ["marketing", "social-media", "content"],
+        slug: "social-media-post-generator",
+    },
+    {
+        id: "5",
+        title: "Recipe Creator",
+        description: "Generate unique recipes based on ingredients you have.",
+        tags: ["food", "cooking", "lifestyle"],
+        slug: "recipe-creator",
+    },
+    {
+        id: "6",
+        title: "Travel Itinerary Planner",
+        description: "Plan your next trip with a detailed itinerary.",
+        tags: ["travel", "planning", "organization"],
+        slug: "travel-itinerary-planner",
+    },
+]
+
+function PromptCard({ prompt }: { prompt: (typeof prompts)[0] }) {
+    return (
+        <Link href={`/prompts/${prompt.slug}`}>
+            <Card className="hover:shadow-lg transition-shadow duration-300">
+                <CardHeader>
+                    <CardTitle>{prompt.title}</CardTitle>
+                    <CardDescription>{prompt.description}</CardDescription>
+                </CardHeader>
+                <CardFooter>
+                    <div className="flex flex-wrap gap-2">
+                        {prompt.tags.map((tag) => (
+                            <Badge key={tag} variant="secondary">
+                                {tag}
+                            </Badge>
+                        ))}
+                    </div>
+                </CardFooter>
+            </Card>
+        </Link>
+    )
+}
+
+function PromptGallery() {
+    return (
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+            {prompts.map((prompt) => (
+                <PromptCard key={prompt.id} prompt={prompt} />
+            ))}
+        </div>
+    )
+}
+
 export default function TabMenu() {
     return (
-        <Tabs defaultValue="tab-1" className="" >
-            <ScrollArea>
+        <Tabs defaultValue="tab-1" className=" " >
+            <ScrollArea className="w-screen ">
                 <TabsList className="text-foreground mb-3 h-auto gap-2 rounded-none border-b bg-transparent px-0 py-1">
                     <TabsTrigger
                         value="tab-1"
@@ -29,44 +115,29 @@ export default function TabMenu() {
                         value="tab-2"
                         className="hover:bg-accent hover:text-foreground data-[state=active]:after:bg-primary data-[state=active]:hover:bg-accent relative after:absolute after:inset-x-0 after:bottom-0 after:-mb-1 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
                     >
-                        <PanelsTopLeftIcon className="-ms-0.5 me-1.5 opacity-60" size={16} aria-hidden="true" />
-                        Templates
-                        <Badge className="bg-primary/15 ms-1.5 min-w-5 px-1" variant="secondary">
-                            3
-                        </Badge>
+                        Prompts
+                    </TabsTrigger>
+                    <TabsTrigger
+                        value="tab-4"
+                        className="hover:bg-accent hover:text-foreground data-[state=active]:after:bg-primary data-[state=active]:hover:bg-accent relative after:absolute after:inset-x-0 after:bottom-0 after:-mb-1 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
+                    >
+                        LR Studio
                     </TabsTrigger>
                     <TabsTrigger
                         value="tab-3"
                         className="hover:bg-accent hover:text-foreground data-[state=active]:after:bg-primary data-[state=active]:hover:bg-accent relative after:absolute after:inset-x-0 after:bottom-0 after:-mb-1 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
                     >
-                        <PanelsTopLeftIcon className="-ms-0.5 me-1.5 opacity-60" size={16} aria-hidden="true" />
-                        MCP Server
-                        <Badge className="bg-primary/15 ms-1.5 min-w-5 px-1" variant="secondary">
-                            {mcpServers.length}
-                        </Badge>
+                        Mcp Protocols 
+                    
                     </TabsTrigger>
 
                     <TabsTrigger
                         value="tab-4"
                         className="hover:bg-accent hover:text-foreground data-[state=active]:after:bg-primary data-[state=active]:hover:bg-accent relative after:absolute after:inset-x-0 after:bottom-0 after:-mb-1 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
                     >
-                        <MessageSquare className="-ms-0.5 me-1.5 opacity-60" size={16} aria-hidden="true" />
-                        Chat
+                        Obserbilty
                     </TabsTrigger>
-                    <TabsTrigger
-                        value="tab-5"
-                        className="hover:bg-accent hover:text-foreground data-[state=active]:after:bg-primary data-[state=active]:hover:bg-accent relative after:absolute after:inset-x-0 after:bottom-0 after:-mb-1 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
-                    >
-                        <TrendingUp className="-ms-0.5 me-1.5 opacity-60" size={16} aria-hidden="true" />
-                        Analytics
-                    </TabsTrigger>
-                    <TabsTrigger
-                        value="tab-6"
-                        className="hover:bg-accent hover:text-foreground data-[state=active]:after:bg-primary data-[state=active]:hover:bg-accent relative after:absolute after:inset-x-0 after:bottom-0 after:-mb-1 after:h-0.5 data-[state=active]:bg-transparent data-[state=active]:shadow-none"
-                    >
-                        <SettingsIcon className="-ms-0.5 me-1.5 opacity-60" size={16} aria-hidden="true" />
-                        Settings
-                    </TabsTrigger>
+                 
                 </TabsList>
                 <ScrollBar orientation="horizontal" />
             </ScrollArea>
@@ -80,7 +151,7 @@ export default function TabMenu() {
                 </div>
             </TabsContent>
             <TabsContent value="tab-2">
-                <p className="text-muted-foreground pt-1 text-center text-xs">Content for Tab 2</p>
+                <PromptGallery />
             </TabsContent>
             <TabsContent value="tab-3">
                 <McpServers />

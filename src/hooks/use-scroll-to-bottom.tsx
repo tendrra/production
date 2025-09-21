@@ -27,6 +27,6 @@ export function useScrollToBottom(): [
     }
   }, []);
 
-  // @ts-expect-error: TypeScript may complain about returning refs as a tuple, but this is intentional for hook consumers
+  // @ts-expect-error error
   return [containerRef, endRef];
 }

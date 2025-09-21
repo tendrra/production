@@ -5,7 +5,7 @@ import {
     CollapsibleContent,
     CollapsibleTrigger,
 } from '@/components/ui/collapsible';
-import { cn } from '@/utils/utils';
+import { cn } from '@/lib/utils';
 import {
     CheckCircleIcon,
     ChevronDownIcon,

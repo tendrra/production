@@ -127,8 +127,10 @@ export async function saveChatMessage(message: Omit<ChatMessage, 'id' | 'created
   try {
     const docRef = await addDoc(collection(db, 'chatMessages'), {
       ...message,
+      
       createdAt: serverTimestamp(),
     });
+    console.log(docRef)
     return docRef.id;
   } catch (error) {
     console.error('Error saving chat message:', error);

@@ -51,15 +51,12 @@ export default async function RootLayout({
         className={`${syne.variable} font-sans antialiased bg-black text-white`}
         suppressHydrationWarning
       >
-
         <Providers>
           <NuqsAdapter>
             {children}
           </NuqsAdapter>
           <Toaster />
         </Providers>
-
-
       </body>
     </html>
   );

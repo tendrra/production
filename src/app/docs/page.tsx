@@ -1,7 +1,7 @@
 "use client";
 
 import { FloatingNav } from "@/components/ui/floating-navbar";
-import { navItems } from "@/data";
+import { navItems } from "@/lib/constants";
 import { BookOpen, Bot, FileText, Palette, Search, Sparkles, Zap } from "lucide-react";
 import Link from "next/link";
 

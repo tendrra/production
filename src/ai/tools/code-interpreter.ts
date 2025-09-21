@@ -1,5 +1,5 @@
 
-import { SNAPSHOT_NAME } from "@/lib/constants/constants";
+import { SNAPSHOT_NAME } from "@/lib/constants";
 import { Daytona } from '@daytonaio/sdk';
 import { tool } from 'ai';
 import { z } from 'zod';

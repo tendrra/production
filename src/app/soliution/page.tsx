@@ -1,7 +1,7 @@
 "use client";
 import { FloatingNav } from "@/components/ui/floating-navbar";
 import { TracingBeam } from "@/components/ui/tracing-beam";
-import { navItems } from "@/data";
+import { navItems } from "@/lib/constants"
 import { Sahitya, Sankofa_Display } from "next/font/google";
 import React from "react";
 

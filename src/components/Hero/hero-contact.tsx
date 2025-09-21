@@ -11,7 +11,7 @@ export function HeroContact() {
   const [isSubmitting, setIsSubmitting] = React.useState(false);
 
   const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
-    3
+    
   };
 
   return (
@@ -112,101 +112,103 @@ export function HeroContact() {
         </CardContainer>
 
         {/* Right Side: Contact Form */}
-        <div className="w-full rounded-xl bg-white/10 p-6 backdrop-blur-sm">
-          <form onSubmit={handleSubmit} className="space-y-4">
-            <div>
-              <label htmlFor="name" className="sr-only">
-                Your name
-              </label>
-              <input
-                type="text"
-                id="name"
-                name="name"
-                placeholder="Your name"
-                required
-                className="w-full rounded-md border-0 bg-[#111]/80 p-3 text-white placeholder:text-gray-500 focus:ring-1 focus:ring-fuchsia-500"
-              />
-            </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+        <div className="w-full flex items-center justify-center">
+          <div className="w-full max-w-xl rounded-xl bg-white/10 p-6 backdrop-blur-sm">
+            <form onSubmit={handleSubmit} className="space-y-4">
               <div>
-                <label htmlFor="company" className="sr-only">
-                  Company name
+                <label htmlFor="name" className="sr-only">
+                  Your name
                 </label>
                 <input
                   type="text"
-                  id="company"
-                  name="company"
-                  placeholder="Company name"
-                  className="w-full rounded-md border-0 bg-[#111]/80 p-3 text-white placeholder:text-gray-500 focus:ring-1 focus:ring-fuchsia-500"
-                />
-              </div>
-              <div>
-                <label htmlFor="email" className="sr-only">
-                  Your email
-                </label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                placeholder="Your email"
+                  id="name"
+                  name="name"
+                  placeholder="Your name"
                   required
                   className="w-full rounded-md border-0 bg-[#111]/80 p-3 text-white placeholder:text-gray-500 focus:ring-1 focus:ring-fuchsia-500"
                 />
               </div>
-            </div>
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-              <div>
-                <label htmlFor="service" className="sr-only">
-                  Service
-                </label>
-                <select
-                  id="service"
-                  name="service"
-                  className="w-full rounded-md border-0 bg-[#111]/80 p-3 text-white focus:ring-1 focus:ring-fuchsia-500"
-                >
-                  <option>Gen AI</option>
-                  <option>Web Development</option>
-                  <option>DevOps</option>
-                </select>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="company" className="sr-only">
+                    Company name
+                  </label>
+                  <input
+                    type="text"
+                    id="company"
+                    name="company"
+                    placeholder="Company name"
+                    className="w-full rounded-md border-0 bg-[#111]/80 p-3 text-white placeholder:text-gray-500 focus:ring-1 focus:ring-fuchsia-500"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="email" className="sr-only">
+                    Your email
+                  </label>
+                  <input
+                    type="email"
+                    id="email"
+                    name="email"
+                    placeholder="Your email"
+                    required
+                    className="w-full rounded-md border-0 bg-[#111]/80 p-3 text-white placeholder:text-gray-500 focus:ring-1 focus:ring-fuchsia-500"
+                  />
+                </div>
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                <div>
+                  <label htmlFor="service" className="sr-only">
+                    Service
+                  </label>
+                  <select
+                    id="service"
+                    name="service"
+                    className="w-full rounded-md border-0 bg-[#111]/80 p-3 text-white focus:ring-1 focus:ring-fuchsia-500"
+                  >
+                    <option>Gen AI</option>
+                    <option>Web Development</option>
+                    <option>DevOps</option>
+                  </select>
+                </div>
+                <div>
+                  <label htmlFor="budget" className="sr-only">
+                    Budget
+                  </label>
+                  <select
+                    id="budget"
+                    name="budget"
+                    className="w-full rounded-md border-0 bg-[#111]/80 p-3 text-white focus:ring-1 focus:ring-fuchsia-500"
+                  >
+                    <option>$1K - $5K</option>
+                    <option>$5K - $10K</option>
+                    <option>$10K+</option>
+                  </select>
+                </div>
               </div>
               <div>
-                <label htmlFor="budget" className="sr-only">
-                  Budget
+                <label htmlFor="message" className="sr-only">
+                  Tell us more about your idea!
                 </label>
-                <select
-                  id="budget"
-                  name="budget"
-                  className="w-full rounded-md border-0 bg-[#111]/80 p-3 text-white focus:ring-1 focus:ring-fuchsia-500"
-                >
-                  <option>$1K - $5K</option>
-                  <option>$5K - $10K</option>
-                  <option>$10K+</option>
-                </select>
+                <textarea
+                  id="message"
+                  name="message"
+                  placeholder="Tell us more about your idea!"
+                  required
+                  rows={5}
+                  className="w-full resize-none rounded-md border-0 bg-[#111]/80 p-3 text-white placeholder:text-gray-500 focus:ring-1 focus:ring-fuchsia-500"
+                />
               </div>
-            </div>
-            <div>
-              <label htmlFor="message" className="sr-only">
-                Tell us more about your idea!
-              </label>
-              <textarea
-                id="message"
-                name="message"
-                placeholder="Tell us more about your idea!"
-                required
-                rows={5}
-                className="w-full resize-none rounded-md border-0 bg-[#111]/80 p-3 text-white placeholder:text-gray-500 focus:ring-1 focus:ring-fuchsia-500"
-              />
-            </div>
-            <button
-              type="submit"
-              disabled={isSubmitting}
-              className="w-full rounded-lg bg-gradient-to-r from-violet-500 to-fuchsia-500 px-6 py-3 font-bold text-white transition-shadow hover:shadow-lg disabled:opacity-50"
-            >
-              {isSubmitting ? "Submitting..." : "Submit"}
-            </button>
-          </form>
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full rounded-lg bg-gradient-to-r from-blue-500 to-cyan-500 px-6 py-3 font-bold text-white transition-shadow hover:shadow-lg disabled:opacity-50"
+              >
+                {isSubmitting ? "Submitting..." : "Submit"}
+              </button>
+            </form>
+          </div>
+        </div>
         </div>
       </div>
-    </div>
   );
 }
